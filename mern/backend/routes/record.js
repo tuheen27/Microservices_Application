@@ -15,7 +15,7 @@ const router = express.Router();
 router.get("/", async (req, res) => {
   let collection = await db.collection("records");
   let results = await collection.find({}).toArray();
-  res.send(results).status(200);
+  res.status(200).send(results);
 });
 
 // This section will help you get a single record by id
@@ -38,7 +38,8 @@ router.post("/", async (req, res) => {
     };
     let collection = await db.collection("records");
     let result = await collection.insertOne(newDocument);
-    res.send(result).status(204);
+    // 201 Created with the insertedId
+    res.status(201).send({ insertedId: result.insertedId });
   } catch (err) {
     console.error(err);
     res.status(500).send("Error adding record");
@@ -59,7 +60,7 @@ router.patch("/:id", async (req, res) => {
 
     let collection = await db.collection("records");
     let result = await collection.updateOne(query, updates);
-    res.send(result).status(200);
+    res.status(200).send(result);
   } catch (err) {
     console.error(err);
     res.status(500).send("Error updating record");
@@ -74,7 +75,7 @@ router.delete("/:id", async (req, res) => {
     const collection = db.collection("records");
     let result = await collection.deleteOne(query);
 
-    res.send(result).status(200);
+    res.status(200).send(result);
   } catch (err) {
     console.error(err);
     res.status(500).send("Error deleting record");
